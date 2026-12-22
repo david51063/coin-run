@@ -1,6 +1,6 @@
 // Offline-Cache für Coin Run. Bei Änderungen am Spiel VERSION hochzählen.
-const VERSION='coinrun-v2';
-const SHELL=['./','index.html','gemini/','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const VERSION='coinrun-v3';
+const SHELL=['./','index.html','gemini/','gemini/art.js','gemini/rajdhani-700.woff2','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==VERSION)await caches.delete(k);await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{
